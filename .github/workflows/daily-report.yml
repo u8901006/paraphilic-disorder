@@ -80,11 +80,13 @@ jobs:
           p = Path("scripts/generate_report.mjs")
           s = p.read_text(encoding="utf-8")
           s = s.replace("https://open.bigmodel.cn/api/coding/paas/v4", "https://integrate.api.nvidia.com/v1")
+          # Lightning first: ultra alone kept timing out before sending
+          # headers (Node fetch gives up after 5 minutes). Ultra stays as backup.
           for old, new in [
-              ("GLM-5-Turbo", "nvidia/nemotron-3-ultra-550b-a55b"),
-              ("glm-5-turbo", "nvidia/nemotron-3-ultra-550b-a55b"),
-              ("GLM-4.7-Flash", "nvidia/nemotron-3-ultra-550b-a55b"),
-              ("glm-4.7-flash", "nvidia/nemotron-3-ultra-550b-a55b"),
+              ("GLM-5-Turbo", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+              ("glm-5-turbo", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+              ("GLM-4.7-Flash", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+              ("glm-4.7-flash", "nvidia/nemotron-3.5-lightning-30b-a3b"),
               ("GLM-4.7", "nvidia/nemotron-3-ultra-550b-a55b"),
               ("glm-4.7", "nvidia/nemotron-3-ultra-550b-a55b"),
               ("ZHIPU_API_KEY", "NVIDIA_API_KEY"),
